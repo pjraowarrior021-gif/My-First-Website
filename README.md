@@ -56,3 +56,21 @@ Open `index.html` directly in any web browser, or serve the folder with a local 
 ```bash
 npx serve .
 ```
+
+## PR Artifacts
+
+Assessment requires Node.js 22+ and an authenticated GitHub CLI. Edit `pr-notes.md` with the change summary and reviewer focus. Omit `--publish` for the local preview at `out/assessment.md`; append it to publish:
+
+```bash
+node recipes/assessment.mjs OWNER/REPO PR_NUMBER pr-notes.md
+node recipes/assessment.mjs OWNER/REPO PR_NUMBER pr-notes.md --publish
+```
+
+Visual Diff captures the static website at both PR commits. Install Playwright and Chromium once, then omit `--publish` for `out/visual-diff.html` or append it to publish:
+
+```bash
+npm install --prefix . --no-save --package-lock=false playwright@1.60.0
+npx playwright install chromium
+node recipes/visual-diff.mjs OWNER/REPO PR_NUMBER
+node recipes/visual-diff.mjs OWNER/REPO PR_NUMBER --publish
+```
